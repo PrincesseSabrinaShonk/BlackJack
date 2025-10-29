@@ -14,9 +14,9 @@ public class Card {
     }
 
     public String getValue() {
-        return value;
+        return value;       // return (isFaceUp) / value : "#" ; does the same thing line 16-17
     }
-//  Returns the Blackjack point value of the card
+// his job is to Returns a int
     public int getPointValue() {
         switch (value) {
             case "A": return 11;
@@ -33,7 +33,7 @@ public class Card {
     }
 
     @Override
-    public String toString() {
+   public String toString() {
         return value + " of " + suit;
     }
 

@@ -13,7 +13,7 @@ public class Deck {
 
         cards = new ArrayList<>();
 
-        for (String suit : suits) {
+        for (String suit : suits) {   // loop through
             for (String value :values) {
                 Card card = new Card(value, suit);
                 cards.add(card);

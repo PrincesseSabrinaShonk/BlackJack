@@ -7,15 +7,13 @@ public class Main {
     public static void main(String[] args) {
 
 // Ask how many players
-        int numPlayers = ConsoleHelper.promptForInt("How many player would like to play enter a number");
-
+        int numPlayers = ConsoleHelper.promptForInt("Enter the number of Player ");
         // Create the player list and prompt for each player name
         List<Player> players = new ArrayList<>();
         for (int i = 0; i < numPlayers; i++) {
             String name = ConsoleHelper.promptForString("Enter player " + (i + 1) + " name");
             players.add(new Player(name));
         }
-
         // Create and shuffle the deck
         Deck deck = new Deck();
         deck.shuffle();
@@ -25,7 +23,6 @@ public class Main {
             player.getHand().deal(deck.deal());
             player.getHand().deal(deck.deal());
         }
-
         //  Each player takes their turn Hit or Stay
         for (Player player : players) {
             while (true) {
@@ -40,7 +37,6 @@ public class Main {
                 }
             }
         }
-
         // Determine the winner
         Player winner = null;
         int highest = 0;
@@ -53,7 +49,6 @@ public class Main {
                 winner = player;
             }
         }
-
         // Announce who win
         if (winner != null) {
             System.out.println("\n Winner: " + winner.getName() + " with " + highest + " points!");
